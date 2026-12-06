@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulacro Licencia E — Guardia Civil</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--text:#19212a;--muted:#66717d;--line:#dbe1e6;--ok:#1d6b3b;--bad:#a42d2d;--accent:#1f5f8b}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+.wrap{max-width:860px;margin:auto;padding:22px 14px 60px}header,.qcard,#result{background:var(--card);border:1px solid var(--line);border-radius:14px}
+header{padding:18px 20px;margin-bottom:16px}h1{font-size:1.55rem;margin:0 0 6px}.sub,.foot,.source{color:var(--muted)}
+.status{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 11px;background:#fff;font-weight:650}
+#timer.warning{color:#9b2c2c;border-color:#e4b7b7}.qcard{padding:16px 18px;margin:12px 0}.qhead{display:flex;justify-content:space-between;gap:12px}
+.qnum{font-weight:750}.source{font-size:.78rem;white-space:nowrap}.question{margin:8px 0 12px;line-height:1.48;font-weight:560}
+.option{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.option:hover{background:#f8fafb}input[type=radio]{margin-top:3px;transform:scale(1.15)}.correct{border-color:#76b98c!important;background:#eef9f1!important}
+.incorrect{border-color:#d58a8a!important;background:#fff0f0!important}.explain{margin-top:10px;font-size:.9rem;display:none}.explain.show{display:block}
+.controls{position:sticky;bottom:10px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:12px;background:rgba(244,246,248,.92);backdrop-filter:blur(8px);border-radius:14px}
+button{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer}#submit{background:var(--accent);color:#fff}#reset{background:#e5e9ed;color:var(--text)}
+#result{display:none;border-width:2px;padding:16px 18px;margin:16px 0;font-size:1.05rem}#result.apto{border-color:#70ad85}#result.noapto{border-color:#d18484}
+.foot{font-size:.84rem;line-height:1.45;margin-top:18px}.foot a{color:var(--accent)}
+</style>
+</head>
+<body><main class="wrap">
+<header><h1>Simulacro — Licencias D/E</h1>
+<div class="sub">20 preguntas del cuestionario oficial publicado por la Guardia Civil. Tres respuestas por pregunta y una sola correcta. Apto con 16/20.</div>
+<div class="status"><span class="pill">Preguntas: <b>20</b></span><span class="pill">Apto: <b>16</b></span><span class="pill" id="timer">Tiempo: <b>20:00</b></span></div></header>
+<div id="quiz"></div><div id="result"></div>
+<div class="controls"><button id="submit" type="button">Corregir examen</button><button id="reset" type="button">Nuevo intento</button></div>
+<div class="foot">Fuente: cuestionarios y plantillas de respuestas publicados por la Guardia Civil para las pruebas teóricas de licencias D, E y AEM. Este simulador no es oficial.
+<br><br><a href="https://web.guardiacivil.es/es/tramites/autorizaciones-de-armas-y-explosivos/controldearmas/pruebas_licenciasarmas/Programa_prueba_teorica_D__E_y_AEM/" target="_blank" rel="noopener">Página oficial del programa y cuestionarios</a></div>
+</main>
+<script>
+var original=[
+["Tema I",1,"El arma de fuego que se recarga automáticamente, después de cada disparo, efectuando varios disparos sucesivos accionando el disparador una sola vez, se denomina:",["Arma de fuego semiautomática.","Arma de fuego de repetición.","Arma de fuego automática."],2],
+["Tema I",2,"El arma de fuego que después de cada disparo, se recarga automáticamente y solo es posible efectuar un disparo al accionar el disparador cada vez, se denomina:",["Arma de fuego semiautomática.","Arma de fuego de repetición.","Arma de fuego automática."],0],
+["Tema I",3,"Si el arma de fuego se recarga después de cada disparo, mediante un mecanismo accionado por el tirador, estaremos ante:",["Arma de fuego semiautomática.","Arma de fuego de repetición.","Arma de fuego automática."],1],
+["Tema II",1,"La clasificación de un arma dentro de una categoría, se determina en base a:",["Su grado de peligrosidad","Sus características, destino o utilización y a veces por la licencia que la ampare.","Ambas respuestas son correctas"],2],
+["Tema II",2,"Las ballestas, incluidas en la 7ª categoría, son armas jurídicamente asimiladas a escopetas, ¿sería correcto el documentarlas con licencia “D”?:",["Sí.","Documentarlas como de la 3ª.1 categoría.","No."],2],
+["Tema II",3,"Las ballestas, son armas jurídicamente asimiladas a escopetas, ¿es de aplicación el mismo criterio a los arcos?",["No.","Solo a los perfeccionados.","Sí. Por estar incluidos en la categoría 7ª."],0],
+["Tema III",1,"¿Cómo se denomina el documento que ampara el traslado, sin licencia ni guía de pertenencia, entre dos lugares, de armas de las categorías 2ª y 3ª?",["Guía de circulación.","Guía de transporte.","Albarán de circulación."],0],
+["Tema III",2,"Cuando un particular adquiera una escopeta en localidad distinta a la de su residencia, ¿quién expedirá la Guía de Circulación?",["La Intervención de Armas de su residencia","La Intervención de Armas del lugar de la compra","Las dos anteriores pueden ser válidas."],1],
+["Tema III",3,"¿Es cierto si afirmamos que no es preceptiva la guía de circulación para amparar una escopeta que su titular transportará de una localidad a otra, provisto de guía de pertenencia y licencia correspondiente?",["No en todos los casos.","Siempre que el transporte se realice dentro de la provincia.","Sí."],2],
+["Tema IV",1,"¿Un rifle automático puede ampararse en una Licencia de Armas “D”?",["Sí","No por ser arma de guerra prohibida a particulares","Sí, si emplea munición de caza"],1],
+["Tema IV",2,"Para la expedición de una licencia de armas, ¿qué edad mínima tendrá el peticionario?",["14 años.","16 años.","18 años."],2],
+["Tema IV",3,"¿Cuántas licencias de armas “D” se podrán poseer?",["Dependerá del número de armas que se posean.","Una.","Dos."],1],
+["Tema V",1,"En materia de armas, los hechos pueden ser constitutivos de:",["Infracciones penales e infracciones administrativas.","Infracciones penales.","Infracciones muy graves, graves y leves."],0],
+["Tema V",2,"En materia de armas, y de las clases de infracciones administrativas que se expresan. Indicar la proposición correcta.",["Graves, menos graves y leves.","Muy Graves, graves y leves.","Graves y leves."],1],
+["Tema V",3,"¿Quién es competente para imponer sanciones al Reglamento de Armas?",["El/La Delegado/a del Gobierno y el/la director/a General de la Guardia Civil.","El/La alcalde/sa.","Las dos anteriores son correctas."],2],
+["Tema VI",1,"¿Es cierto que el Reglamento de Armas contempla que la reparación de armas de fuego se hará solamente por industrias que las hubiesen fabricado o por armeros autorizados por la Intervención de Armas de la Guardia Civil, con establecimientos abiertos e inscritos en un registro de la citada Intervención?",["Cierto.","Falso.","Es indiferente."],0],
+["Tema VI",2,"¿Qué documento será aportado al armero, cuando se le entregue un arma de fuego para reparación?",["La Licencia o Autorización de armas.","La Guía de Pertenencia o la Guía de Circulación en su caso.","La Guía de Pertenencia y la Licencia de Armas."],1],
+["Tema VI",3,"¿Qué destino se le dará a la Guía de pertenencia de un arma de fuego que ha sido reparada?",["Se devolverá al/la propietario/a del arma","Se hará una nueva guía haciendo constar que ha sido reparada","Se destruirá"],0],
+["Tema VII",1,"¿En la Categoría 6ª.2 del artículo 3, del Reglamento de Armas, se encuentran las armas de fuego cuyo modelo o año de fabricación sean anteriores al 1 de enero de 1899, y las reproducciones de las mismas, a menos que puedan disparar municiones destinadas a armas de guerra o a armas prohibidas?",["Cierto.","Falso.","Es indiferente."],1],
+["Tema VII",2,"Según se dispone en el artículo 107.c), del Reglamento de Armas, para su uso, las armas largas y cortas de avancarga y las demás de la categoría 6.2 precisarán la posesión de un certificado de un banco oficial de pruebas para cada arma y …",["La correspondiente Licencia de armas.","La Licencia especial de armas.","La obtención de una autorización especial."],2]
+];
+var questions=[],seconds=1200,timerHandle=null,submitted=false;
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function render(){questions=shuffle(original);var q=document.getElementById("quiz");q.innerHTML="";questions.forEach(function(it,idx){var s=document.createElement("section");s.className="qcard";s.dataset.index=idx;var letters=["A","B","C"],opts="";it[3].forEach(function(op,i){opts+='<label class="option" data-opt="'+i+'"><input type="radio" name="q'+idx+'" value="'+i+'"><span><b>'+letters[i]+')</b> '+op+'</span></label>'});s.innerHTML='<div class="qhead"><div class="qnum">Pregunta '+(idx+1)+'</div><div class="source">'+it[0]+' · nº '+it[1]+'</div></div><div class="question">'+it[2]+'</div><div>'+opts+'</div><div class="explain"></div>';q.appendChild(s)})}
+function tick(){var e=document.getElementById("timer"),m=Math.floor(seconds/60),s=seconds%60;e.innerHTML="Tiempo: <b>"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")+"</b>";if(seconds<=300)e.classList.add("warning");if(seconds<=0){clearInterval(timerHandle);if(!submitted)grade(true)}seconds--}
+function grade(auto){if(submitted)return;submitted=true;clearInterval(timerHandle);var score=0,answered=0,letters=["A","B","C"];questions.forEach(function(it,idx){var card=document.querySelector('.qcard[data-index="'+idx+'"]'),sel=card.querySelector('input[name="q'+idx+'"]:checked'),labs=card.querySelectorAll(".option");labs.forEach(function(l){l.classList.remove("correct","incorrect")});if(sel){answered++;var v=Number(sel.value);if(v===it[4]){score++;labs[v].classList.add("correct")}else{labs[v].classList.add("incorrect");labs[it[4]].classList.add("correct")}}else labs[it[4]].classList.add("correct");var ex=card.querySelector(".explain");ex.classList.add("show");ex.innerHTML="Respuesta oficial: <b>"+letters[it[4]]+") "+it[3][it[4]]+"</b>";card.querySelectorAll("input").forEach(function(x){x.disabled=true})});var r=document.getElementById("result"),apto=score>=16;r.className=apto?"apto":"noapto";r.style.display="block";r.innerHTML="<b>"+(apto?"APTO":"NO APTO")+" — "+score+"/20</b><br>Respondidas: "+answered+"/20 · Errores o en blanco: "+(20-score)+(auto?'<br><span style="color:#9b2c2c">Tiempo agotado: corrección automática.</span>':"");r.scrollIntoView({behavior:"smooth",block:"center"})}
+function start(){submitted=false;seconds=1200;document.getElementById("result").style.display="none";document.getElementById("timer").classList.remove("warning");render();clearInterval(timerHandle);tick();timerHandle=setInterval(tick,1000);window.scrollTo({top:0,behavior:"smooth"})}
+document.getElementById("submit").onclick=function(){grade(false)};document.getElementById("reset").onclick=start;start();
+</script></body></html>
