@@ -1,0 +1,19 @@
+{
+  "name": "Simulacro Licencia E · D",
+  "short_name": "Licencia E/D",
+  "description": "Simulador de estudio para las pruebas teóricas de licencias de armas D y E en España.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f2",
+  "theme_color": "#245b3a",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
